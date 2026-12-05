@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+browser_profile/
+cookie.json
+config.json
+.ac3-keys/
+.agents/
