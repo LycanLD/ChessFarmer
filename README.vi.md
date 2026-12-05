@@ -1,7 +1,7 @@
 # ChessFarmer
 
-Farm elo cho tài khoản chess.com. Chơi rated với nhịp điệu kiểu người và
-accuracy theo elo — nhìn không như bot. (lol)
+Farm elo cho tài khoản chess.com. Chơi rated giống con ng và
+accuracy theo elo cho nhìn không như ch3at. (lol)
 
 ```
  ██▓   ▓██   ██▓ ▄████▄   ▄▄▄       ███▄    █   ██████  ▒█████    █████▒▄▄▄█████▓ █     █░
@@ -17,7 +17,7 @@ accuracy theo elo — nhìn không như bot. (lol)
                                ChessFarmer  -  Lyc4nLD
 ```
 
-## Yêu cầu
+## Requirements
 
 - Python 3.10+
 - Stockfish (Windows, Linux, Mac)
@@ -25,7 +25,7 @@ accuracy theo elo — nhìn không như bot. (lol)
 
 ### Cài đặt
 
-```bash
+```bashRequirements
 # clone
 git clone https://github.com/LycanLD/ChessFarmer.git
 cd ChessFarmer
@@ -37,14 +37,14 @@ source .venv/bin/activate
 # windows
 .venv\Scripts\activate
 pip install -r requirements.txt
-playwright install chromium
+playwright install cRequirementshromium
 ```
 
 ### Stockfish
-Tải tại https://stockfishchess.org/download/ rồi chọn một trong hai:
-- put `stockfish` / `stockfish.exe` vào PATH, hoặc
-- set `stockfish_path` trong `config.json` vào đường dẫn đầy đủ
-
+Tải ở https://stockfishchess.org/download/ rồi chọn một trongg hai:
+- bỏ `stockfish` / `stockfish.exe` vào PATH, hoặc
+- set `stockfish_path` trong `config.json` vào path full
+  
 Ví dụ:
 
 ```json
@@ -65,24 +65,24 @@ Ví dụ:
 cp config.example.json config.json
 ```
 
-Ít nhất set mấy chỗ này:
+Ít nhất set mấy cái này:
 
-| key | ghi chú |
-|-----|---------|
-| `username` | username chess.com của bạn |
-| `cookie_file` | đường dẫn file cookie json (xem dưới) — tin tưởng hơn password |
-| `stockfish_path` | xem trên |
-| `time_control` | `rapid` / `blitz` / `bullet` — phải là pool bạn đang chơi được |
-| `target_elo` | mục tiêu accuracy/hành vi, không phải elo thật |
+| key              | ghi chú                                                                         |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `username`       | username chess.com                                                              |
+| `cookie_file`    | đường dẫn file cookie.json (xem dưới), dùng để đăng nhập session mà ko cần pass |
+| `stockfish_path` | coi ở trên                                                                      |
+| `time_control`   | `rapid` / `blitz` / `bullet`, pool bạn đang chơi                                |
+| `target_elo`     | mục tiêu accuracy/elo, không phải elo thật                                      |
 
 ## Lấy cookie (chess.com)
 
-Login bằng cookie ổn định hơn password (2FA / captcha).
+Login bằng cookie ổn định hơn password (2FA / captcha). Và không cần pass và app cũng sẽ không biết password của bạn.
 
-### Cách A — extension trình duyệt (dễ nhất)
+### Cách A: Extension (dễ nhất)
 
 1. Đăng nhập chess.com trên Chrome hoặc Firefox.
-2. Cài **Cookie-Editor** (hoặc extension tương tự).
+2. Cài **Cookie-Editor** (hoặc extension giống vậy).
 3. Mở extension trên trang chess.com bất kỳ.
 4. Export → **JSON**.
 5. Lưu file tên `cookie.json` cạnh `config.json`.
@@ -107,7 +107,7 @@ File phải giống mảng object:
 `ACCESS_TOKEN` là cookie quan trọng nhất (dùng cho API). Cookie phiên như
 `MT3SESSID` giúp browser giữ login — export hết luôn.
 
-### Cách B — Console (không cần extension)
+### Cách B: Console (ko cần extension)
 
 1. Đăng nhập chess.com.
 2. F12 → tab **Network** → refresh trang.
@@ -120,7 +120,7 @@ File phải giống mảng object:
 
 Hoặc mở `scripts/export_cookies.js` và làm theo chú thích trong file.
 
-### Cách C — DevTools tay
+### Cách C: DevTools tay
 
 1. Đăng nhập chess.com.
 2. F12 → Application (Chrome) / Storage (Firefox) → Cookies → `https://www.chess.com`
@@ -161,5 +161,5 @@ target elo.
 
 ## Cảnh báo
 
-Dùng automation trên chess.com là vi phạm ToS của họ. Ban account thì tự chịu.
-Muốn an toàn thì dùng acc phụ.
+Dùng automation/cheat/tool trên chess.com là vi phạm ToS. Ban acc tự chịu.
+Muốn an toàn thì dùng acc phụ. :3 
