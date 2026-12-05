@@ -1,7 +1,7 @@
 # ChessFarmer
 
-Automated chess.com account farmer. Plays rated games with human-like timing
-and accuracy bands so the account doesn't look like a bot.
+Automated chess.com account elo farmer. Plays rated games with human timing
+and elo-accurate accuracy so the account doesn't look like a clanker. (lol)
 
 ```
  ██▓   ▓██   ██▓ ▄████▄   ▄▄▄       ███▄    █   ██████  ▒█████    █████▒▄▄▄█████▓ █     █░
@@ -14,20 +14,19 @@ and accuracy bands so the account doesn't look like a bot.
   ░ ░   ▒ ▒ ░░  ░          ░   ▒      ░   ░ ░ ░  ░  ░  ░ ░ ░ ▒   ░ ░      ░        ░   ░  
     ░  ░░ ░     ░ ░            ░  ░         ░       ░      ░ ░                       ░    
         ░ ░     ░                                                                         
-...
-                         ChessFarmer  ·  Lyc4nLD
+                               ChessFarmer  -  Lyc4nLD
 ```
 
 ## Requirements
 
 - Python 3.10+
-- Stockfish binary
+- Stockfish bin (Windows, Linux, Mac)
 - Chromium via Playwright
 
 ### Install
 
 ```bash
-# clone
+# clone repo
 git clone https://github.com/LycanLD/ChessFarmer.git
 cd ChessFarmer
 
@@ -37,19 +36,16 @@ python -m venv .venv
 source .venv/bin/activate
 # windows
 .venv\Scripts\activate
-
 pip install -r requirements.txt
 playwright install chromium
 ```
 
 ### Stockfish
-
 Download from https://stockfishchess.org/download/ and either:
-
 - put `stockfish` / `stockfish.exe` on your PATH, or
 - set `stockfish_path` in `config.json` to the full path
 
-Examples:
+Example configs:
 
 ```json
 "stockfish_path": "stockfish"
@@ -69,7 +65,7 @@ Examples:
 cp config.example.json config.json
 ```
 
-Set at least:
+Set at lease these configs:
 
 | key | notes |
 |-----|-------|
@@ -77,10 +73,9 @@ Set at least:
 | `cookie_file` | path to cookie json (see below) — preferred over password |
 | `stockfish_path` | see above |
 | `time_control` | `rapid` / `blitz` / `bullet` — must be a pool you can play |
-| `target_elo` | accuracy/behavior target, not the real rating |
+| `target_elo` | accuracy/behaviour target, not the real rating |
 
 ## Getting cookies (chess.com)
-
 Cookie login is more reliable than password (2FA / captcha).
 
 ### Option A — browser extension (easiest)
@@ -151,5 +146,5 @@ the target Elo.
 
 ## Disclaimer
 
-Using automation on chess.com violates their Terms of Service. Risk of
+Using automation on chess.com violates their ToS. Risk of
 account ban is on you. Use a throwaway account if you care.
