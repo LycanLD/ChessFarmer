@@ -65,7 +65,7 @@ Example configs:
 cp config.example.json config.json
 ```
 
-Set at lease these configs:
+Set at least these configs:
 
 | key | notes |
 |-----|-------|
@@ -106,7 +106,20 @@ The file should look like a list of objects:
 `ACCESS_TOKEN` is the important one (used for the API). Session cookies like
 `MT3SESSID` help the browser context stay logged in too — export everything.
 
-### Option B — DevTools
+### Option B — Console (no extension)
+
+1. Log into chess.com.
+2. F12 → **Network** → refresh the page.
+3. Click any request to `www.chess.com` or `api.chess.com`.
+4. **Headers** → **Request Headers** → find `Cookie:`.
+5. Copy the value after `Cookie: ` (the whole `a=b; c=d; ...` string).
+6. Open `scripts/export_cookies.js`, paste that string into `cookieHeader`
+   inside the backticks, paste the block into the Console, hit Enter.
+7. JSON lands on your clipboard — save as `cookie.json`.
+
+`document.cookie` alone will not work: `ACCESS_TOKEN` is httpOnly.
+
+### Option C — DevTools by hand
 
 1. Log into chess.com.
 2. F12 → Application (Chrome) / Storage (Firefox) → Cookies → `https://www.chess.com`
@@ -114,6 +127,8 @@ The file should look like a list of objects:
 4. Build the same JSON array as above and save as `cookie.json`.
 
 Do not commit `cookie.json` — it is in `.gitignore`.
+
+Tiếng Việt: [README.vi.md](README.vi.md)
 
 ## Run
 
@@ -143,6 +158,7 @@ the target Elo.
 | `progression.py` | rating tracker + config nudging |
 | `config.py` / `config.json` | settings |
 | `cookie.json` | your session (local only) |
+| `scripts/export_cookies.js` | console helper for cookie export |
 
 ## Disclaimer
 
